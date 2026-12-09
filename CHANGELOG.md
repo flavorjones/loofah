@@ -1,5 +1,11 @@
 # Changelog
 
+## next / unreleased
+
+### Improved
+
+* `Loofah::HTML5::Scrub.scrub_attribute_value` now removes a `formaction` attribute whose URI is disallowed (e.g. `javascript:alert(1)`), as it does for `action`. `formaction` is not allowed by default, so only applications that allowlist it are affected. #334 @aamachado
+
 ## 2.25.3 / 2026-11-01
 
 ### Security

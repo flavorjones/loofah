@@ -519,6 +519,13 @@ class UnitHTML5Scrub < Loofah::TestCase
       assert_equal("http://example.com/", node["href"])
     end
 
+    it "removes a formaction attribute with a disallowed uri" do
+      node = Loofah.html4_fragment(%(<button formaction="javascript:alert(1)"></button>)).at_css("button")
+
+      assert(Loofah::HTML5::Scrub.scrub_attribute_value(node, node.attribute_nodes.first))
+      assert_empty(node.attribute_nodes)
+    end
+
     it "removes an svg href that is not a local reference" do
       node = Loofah.html4_fragment(%(<svg><use href="http://bad.com/x"></use></svg>)).at_css("use")
 
