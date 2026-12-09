@@ -582,6 +582,7 @@ module Loofah
       ATTR_VAL_IS_URI = Set.new([
         "action",
         "cite",
+        "formaction",
         "href",
         "longdesc",
         "poster",
