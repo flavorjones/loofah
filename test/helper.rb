@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
-require "minitest/unit"
 require "minitest/spec"
+require "minitest/mock"
 
 require "loofah"
 require "loofah/helpers"
