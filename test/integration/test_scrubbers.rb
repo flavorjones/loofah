@@ -84,7 +84,7 @@ class IntegrationTestScrubbers < Loofah::TestCase
   context "scrubbing shortcuts" do
     context "#scrub_document" do
       it "is a shortcut for parse-and-scrub" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, "sanitized_string", [:method])
 
         Loofah::HTML4::Document.stub(:parse, mock_doc) do
@@ -97,7 +97,7 @@ class IntegrationTestScrubbers < Loofah::TestCase
 
     context "#scrub_html4_document" do
       it "is a shortcut for parse-and-scrub" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, "sanitized_string", [:method])
 
         Loofah::HTML4::Document.stub(:parse, mock_doc) do
@@ -110,7 +110,7 @@ class IntegrationTestScrubbers < Loofah::TestCase
 
     context "#scrub_html5_document" do
       it "is a shortcut for parse-and-scrub" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, "sanitized_string", [:method])
 
         Loofah::HTML5::Document.stub(:parse, mock_doc) do
@@ -123,7 +123,7 @@ class IntegrationTestScrubbers < Loofah::TestCase
 
     context "#scrub_fragment" do
       it "is a shortcut for parse-and-scrub" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, "sanitized_string", [:method])
 
         Loofah::HTML4::DocumentFragment.stub(:parse, mock_doc) do
@@ -136,7 +136,7 @@ class IntegrationTestScrubbers < Loofah::TestCase
 
     context "#scrub_html4_fragment" do
       it "is a shortcut for parse-and-scrub" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, "sanitized_string", [:method])
 
         Loofah::HTML4::DocumentFragment.stub(:parse, mock_doc) do
@@ -149,7 +149,7 @@ class IntegrationTestScrubbers < Loofah::TestCase
 
     context "#scrub_html5_fragment" do
       it "is a shortcut for parse-and-scrub" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, "sanitized_string", [:method])
 
         Loofah::HTML5::DocumentFragment.stub(:parse, mock_doc) do

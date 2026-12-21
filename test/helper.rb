@@ -9,7 +9,7 @@ require "loofah/helpers"
 
 puts "=> testing with Nokogiri #{Nokogiri::VERSION_INFO.inspect}"
 
-class Loofah::TestCase < MiniTest::Spec
+class Loofah::TestCase < Minitest::Spec
   class << self
     alias_method :context, :describe
   end
