@@ -8,7 +8,7 @@ class UnitTestHelpers < Loofah::TestCase
   describe "Helpers" do
     context ".strip_tags" do
       it "invokes Loofah.html4_fragment.text" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:text, "string_value", [])
 
         Loofah.stub(:html4_fragment, mock_doc) do
@@ -21,7 +21,7 @@ class UnitTestHelpers < Loofah::TestCase
 
     context ".sanitize" do
       it "invokes Loofah.scrub_html4_fragment(input, :strip).to_s" do
-        mock_doc = MiniTest::Mock.new
+        mock_doc = Minitest::Mock.new
         mock_doc.expect(:scrub!, mock_doc, [:strip])
         mock_doc.expect(:xpath, [], ["./form"])
         mock_doc.expect(:to_s, "string_value", [])
