@@ -8,6 +8,7 @@ group :development do
   gem("hoe-markdown", ["~> 1.5", ">= 1.5.1"])
   gem("json", ["~> 2.2"])
   gem("minitest", ["~> 5.14"])
+  gem("minitest-mock", ["~> 5.27.0"])
   gem("rake", ["~> 13.0"])
   gem("rdoc", [">= 4.0", "< 7"])
   gem("jar-dependencies", "0.4.1") if RUBY_PLATFORM == "java" # https://github.com/jruby/jruby/issues/7262
