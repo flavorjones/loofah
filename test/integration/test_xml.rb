@@ -42,6 +42,16 @@ class IntegrationTestXml < Loofah::TestCase
           )
         end
       end
+
+      context ":double_breakpoint" do
+        it "splits double line breaks without recording parse errors" do
+          xml = Loofah.xml_document("<root><p>a<br/><br/>b</p></root>")
+          xml.scrub!(:double_breakpoint)
+
+          assert_equal(["<p>a</p>", "<p>b</p>"], xml.css("p").map(&:to_xml))
+          assert_empty(xml.errors)
+        end
+      end
     end
 
     context "xml fragment" do
@@ -78,6 +88,15 @@ class IntegrationTestXml < Loofah::TestCase
             "<p>hello<![CDATA[&lt;/p&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;p&gt;]]>world</p>",
             xml.to_s,
           )
+        end
+      end
+
+      context ":double_breakpoint" do
+        it "does not treat processing instructions named br as line breaks" do
+          xml = Loofah.xml_fragment("<p>a<br/>x<br/><?br?><?br?>b</p>")
+          xml.scrub!(:double_breakpoint)
+
+          assert_equal("<p>a<br/>x<br/><?br?><?br?>b</p>", xml.to_s)
         end
       end
     end

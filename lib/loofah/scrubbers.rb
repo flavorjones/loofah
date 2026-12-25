@@ -371,25 +371,13 @@ module Loofah
 
       def scrub(node)
         return CONTINUE unless (node.type == Nokogiri::XML::Node::ELEMENT_NODE) && (node.name == "p")
-        return CONTINUE unless node.at_xpath("./br[following-sibling::br]")
 
-        new_paragraph = node.add_previous_sibling("<p>").first
+        segments = split_on_double_breaks(node.children.to_a)
+        return CONTINUE if segments.length == 1
 
-        node.children.each do |child|
-          remove_blank_text_nodes(child)
-        end
-
-        node.children.each do |child|
-          # already unlinked
-          next if child.parent.nil?
-
-          if child.name == "br" && child.next_sibling&.name == "br"
-            new_paragraph = node.add_previous_sibling("<p>").first
-            child.next_sibling.unlink
-            child.unlink
-          else
-            child.parent = new_paragraph
-          end
+        segments.each do |segment|
+          new_paragraph = node.add_previous_sibling(node.document.create_element("p"))
+          segment.each { |child| child.parent = new_paragraph }
         end
 
         node.unlink
@@ -398,8 +386,36 @@ module Loofah
 
       private
 
-      def remove_blank_text_nodes(node)
-        node.unlink if node.text? && node.blank?
+      def split_on_double_breaks(children)
+        segments = [[]]
+        index = 0
+
+        while index < children.length
+          child = children[index]
+          if br_element?(child) && (pair_index = next_br_index(children, index))
+            segments << []
+            index = pair_index + 1
+          else
+            segments.last << child
+            index += 1
+          end
+        end
+
+        segments
+      end
+
+      def br_element?(node)
+        (node.type == Nokogiri::XML::Node::ELEMENT_NODE) && (node.name == "br")
+      end
+
+      def next_br_index(children, br_index)
+        index = br_index + 1
+        index += 1 while index < children.length && blank_text_node?(children[index])
+        index if index < children.length && br_element?(children[index])
+      end
+
+      def blank_text_node?(node)
+        node.text? && node.blank?
       end
     end
     #

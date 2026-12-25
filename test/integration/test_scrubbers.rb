@@ -59,6 +59,16 @@ class IntegrationTestScrubbers < Loofah::TestCase
     ["ignores a newline between the line breaks", "<p>a<br>\n<br>b</p>", "<p>a</p><p>b</p>"],
     ["ignores mixed whitespace between the line breaks", "<p>a<br>\t \r\n <br>b</p>", "<p>a</p><p>b</p>"],
     ["keeps whitespace inside the surrounding text", "<p>a <br><br> b</p>", "<p>a </p><p> b</p>"],
+    [
+      "keeps whitespace between inline elements",
+      "<p><b>a</b> <i>b</i><br><br><b>c</b> <i>d</i></p>",
+      "<p><b>a</b> <i>b</i></p><p><b>c</b> <i>d</i></p>",
+    ],
+    [
+      "keeps whitespace around inline elements adjacent to a double line break",
+      "<p><b>a</b> <br><br> <b>b</b></p>",
+      "<p><b>a</b> </p><p> <b>b</b></p>",
+    ],
     ["keeps newlines inside the surrounding text", "<p>a\nb<br><br>c\nd</p>", "<p>a\nb</p><p>c\nd</p>"],
     ["keeps inline elements and comments", "<p>x <b>y</b><!-- c --><br><br><i>z</i> w</p>", "<p>x <b>y</b><!-- c --></p><p><i>z</i> w</p>"],
     ["keeps a trailing single line break after a double line break", "<p>a<br><br>b<br></p>", "<p>a</p><p>b<br></p>"],
@@ -75,8 +85,28 @@ class IntegrationTestScrubbers < Loofah::TestCase
     ["leaves whitespace in a paragraph without a double line break alone", "<p>a <b>b</b> <i>c</i><br></p>", "<p>a <b>b</b> <i>c</i><br></p>"],
     ["leaves a single line break alone", "<p>a<br>b</p>", "<p>a<br>b</p>"],
     ["leaves line breaks separated by text alone", "<p>a<br>b<br>c</p>", "<p>a<br>b<br>c</p>"],
+    [
+      "leaves attributes on a paragraph whose line breaks are separated by text alone",
+      "<p class=\"c\">a<br>b<br>c</p>",
+      "<p class=\"c\">a<br>b<br>c</p>",
+    ],
+    [
+      "leaves whitespace in a paragraph whose line breaks are separated by text alone",
+      "<p><b>a</b> <i>b</i><br>c<br>d</p>",
+      "<p><b>a</b> <i>b</i><br>c<br>d</p>",
+    ],
     ["leaves line breaks separated by a comment alone", "<p>a<br><!-- c --><br>b</p>", "<p>a<br><!-- c --><br>b</p>"],
+    [
+      "leaves attributes on a paragraph whose line breaks are separated by a comment alone",
+      "<p class=\"c\">a<br><!-- c --><br>b</p>",
+      "<p class=\"c\">a<br><!-- c --><br>b</p>",
+    ],
     ["leaves line breaks separated by a non-breaking space alone", "<p>a<br>&nbsp;<br>b</p>", "<p>a<br>&nbsp;<br>b</p>"],
+    [
+      "leaves attributes on a paragraph whose line breaks are separated by a non-breaking space alone",
+      "<p class=\"c\">a<br>&nbsp;<br>b</p>",
+      "<p class=\"c\">a<br>&nbsp;<br>b</p>",
+    ],
     ["leaves line breaks inside an inline element alone", "<p><b>a<br><br>b</b> <i>c</i></p>", "<p><b>a<br><br>b</b> <i>c</i></p>"],
     ["leaves line breaks outside a paragraph alone", "<div>a<br><br>b</div>", "<div>a<br><br>b</div>"],
   ]
@@ -573,6 +603,13 @@ class IntegrationTestScrubbers < Loofah::TestCase
 
               assert_equal klass.parse(expected).to_html, doc.to_html
             end
+          end
+
+          it "ignores multiple adjacent blank text nodes between line breaks" do
+            doc = klass.parse("<p><b>a</b> <i>b</i><br> <foo> </foo> <br><b>c</b> <i>d</i></p>")
+            doc.scrub!(:strip).scrub!(:double_breakpoint)
+
+            assert_equal klass.parse("<p><b>a</b> <i>b</i></p><p><b>c</b> <i>d</i></p>").to_html, doc.to_html
           end
         end
       end
