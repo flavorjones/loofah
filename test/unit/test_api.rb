@@ -65,6 +65,13 @@ class UnitTestApi < Loofah::TestCase
         assert_equal html, doc.inner_html
       end
 
+      it "creates html4 fragments from an IO object" do
+        doc = Loofah.html4_fragment(StringIO.new(html))
+
+        assert_kind_of(Loofah::HTML4::DocumentFragment, doc)
+        assert_equal html, doc.inner_html
+      end
+
       it "scrubs html4 fragments" do
         doc = Loofah.scrub_html4_fragment(html, :strip)
 
@@ -91,6 +98,13 @@ class UnitTestApi < Loofah::TestCase
 
         it "creates html5 fragments" do
           doc = Loofah.html5_fragment(html)
+
+          assert_kind_of(Loofah::HTML5::DocumentFragment, doc)
+          assert_equal html, doc.inner_html
+        end
+
+        it "creates html5 fragments from an IO object" do
+          doc = Loofah.html5_fragment(StringIO.new(html))
 
           assert_kind_of(Loofah::HTML5::DocumentFragment, doc)
           assert_equal html, doc.inner_html
@@ -137,6 +151,13 @@ class UnitTestApi < Loofah::TestCase
 
         assert_kind_of(Loofah::XML::DocumentFragment, doc)
         assert_equal xml_fragment, doc.children.to_xml
+      end
+
+      it "creates xml fragments from an IO object" do
+        doc = Loofah.xml_fragment(StringIO.new(xml_fragment))
+
+        assert_kind_of(Loofah::XML::DocumentFragment, doc)
+        assert_equal xml_fragment, doc.inner_html
       end
 
       it "scrubs xml fragments" do
