@@ -11,6 +11,7 @@ module Loofah
       class << self
         def parse(tags)
           doc = Loofah::XML::Document.new
+          tags = tags.read if tags.respond_to?(:read)
           doc.encoding = tags.encoding.name if tags.respond_to?(:encoding)
           new(doc, tags)
         end

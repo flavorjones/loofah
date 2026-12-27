@@ -170,6 +170,7 @@ module Loofah
     module ClassMethods
       def parse(tags, encoding = nil)
         doc = document_klass.new
+        tags = tags.read if tags.respond_to?(:read)
 
         encoding ||= tags.respond_to?(:encoding) ? tags.encoding.name : "UTF-8"
         doc.encoding = encoding
