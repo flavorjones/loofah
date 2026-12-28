@@ -6,6 +6,11 @@
 
 * `Loofah::HTML5::Scrub.scrub_attribute_value` now removes a `formaction` attribute whose URI is disallowed (e.g. `javascript:alert(1)`), as it does for `action`. `formaction` is not allowed by default, so only applications that allowlist it are affected. #334 @aamachado
 
+### Fixed
+
+* Fix `:nofollow`, `:noopener`, `:noreferrer` and `:targetblank`, which skipped a link nested inside another link. The scrubbers now change every `a` element, at any depth. #332 @flavorjones (reported by @L3DigitalNet)
+
+
 ## 2.25.3 / 2026-11-01
 
 ### Security
